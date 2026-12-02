@@ -766,6 +766,14 @@ table.cmp{width:100%;border-collapse:collapse;min-width:580px}
 @media (min-width:1180px){.foot-grid .brand{padding-top:16px}}
 @media (min-width:1180px){.foot-grid .brand{padding-top:11px}}
 .br-d{display:none}@media (min-width:900px){.br-d{display:inline}}
+/* błędy pól: zarezerwowane miejsce, bez przesunięcia układu przy blur (gubiło kliknięcia) */
+.modal .field{position:relative;margin-bottom:0;padding-bottom:22px}
+.modal .field .err{position:absolute;left:2px;bottom:3px;margin:0;line-height:1.2}
+.cf .field{position:relative;margin-bottom:0;padding-bottom:20px}
+.cf .field .err{position:absolute;left:2px;bottom:2px;margin:0;line-height:1.2;display:block}
+.cf .field .err:empty{display:none}
+@media (max-width:1179px){.foot-grid>*{min-width:0}.foot-grid li a{white-space:normal;overflow-wrap:anywhere}}
+h1,h2,h3{overflow-wrap:break-word;hyphens:auto}@media (max-width:360px){.sec-head h2{font-size:clamp(1.7rem,8.4vw,2.2rem)}}
 
 /* wariant A: oryginalne logo */
 .logo-img{height:46px;width:auto;max-width:none;display:block}

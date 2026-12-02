@@ -264,7 +264,7 @@ function setLD(v){const old=document.getElementById('ld');if(old)old.remove();
  const el=document.createElement('script');el.type='application/ld+json';el.id='ld';el.textContent=JSON.stringify(g);document.head.appendChild(el)}
 function cleanHash(){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 function route(){
- const id=decodeURIComponent(location.hash.replace('#',''));
+ let id='';try{id=decodeURIComponent(location.hash.replace('#',''))}catch(e){id=''}
  if(id==='polityka-prywatnosci'){if(view!=='polityka')render('polityka');window.scrollTo(0,0);return}
  if(id&&bySlug(id)){if(view!==id)render(id);window.scrollTo(0,0);return}
  if(id&&view&&document.getElementById(id)){document.getElementById(id).scrollIntoView({behavior:'smooth'});cleanHash();return}
@@ -275,6 +275,7 @@ function route(){
 window.addEventListener('hashchange',route);
 
 /* ===== ZDARZENIA ===== */
+document.addEventListener('keydown',e=>{if(!B||e.key!=='Tab')return;const m=document.querySelector('.modal');if(!m)return;const f=[...m.querySelectorAll('button:not([disabled]),input,a[href],[tabindex]:not([tabindex="-1"])')].filter(x=>x.offsetParent!==null);if(!f.length)return;const first=f[0],last=f[f.length-1],ae=document.activeElement;if(!m.contains(ae)||ae===m){e.preventDefault();first.focus();return}if(e.shiftKey&&ae===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&ae===last){e.preventDefault();first.focus()}});
 document.addEventListener('click',e=>{
  if(e.target.closest('[data-soc]')){e.preventDefault();return}
  const bk=e.target.closest('[data-book]');
@@ -304,7 +305,7 @@ let B=null,lastFocus=null;
 function bizDays(n){const a=[];const d=new Date();while(a.length<n){if(d.getDay()%6)a.push(new Date(d));d.setDate(d.getDate()+1)}return a}
 function openBooking(topic){lastFocus=document.activeElement;B={step:topic?1:0,topic,day:-1,slot:'',name:'',email:'',phone:'',consent:false,err:'',done:false,days:bizDays(5)};document.body.style.overflow='hidden';drawBooking()}
 function closeBooking(){if(!B)return;B=null;document.getElementById('modal-root').innerHTML='';document.body.style.overflow='';lastFocus&&lastFocus.focus&&lastFocus.focus()}
-const validEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+const validEmail=v=>/^[^\s@<>"'`]+@[^\s@<>"'`]+\.[^\s@<>"'`]{2,}$/.test(v.trim());
 function canNext(){if(B.step===0)return!!B.topic;if(B.step===1)return B.day>=0&&!!B.slot;return!!B.name.trim()&&validEmail(B.email)&&B.consent}
 function drawBooking(keep){
  const root=document.getElementById('modal-root');const fd=d=>`${DN[d.getDay()]}, ${d.getDate()} ${MN[d.getMonth()]} ${d.getFullYear()}`;
@@ -326,7 +327,7 @@ function drawBooking(keep){
  const m=root.querySelector('.modal');if(!keep)m.focus();
  const nm=document.getElementById('f-name'),ml=document.getElementById('f-mail'),tl=document.getElementById('f-tel'),cs=document.getElementById('f-consent');
  const upd=()=>{const b=m.querySelector('[data-next]');if(b)b.disabled=!canNext()};
- if(nm){nm.oninput=()=>{B.name=nm.value;upd()};ml.oninput=()=>{B.email=ml.value;if(B.err&&validEmail(ml.value)){B.err='';const er=m.querySelector('.err');er&&er.remove()}upd()};ml.onblur=()=>{if(!B)return;const e=ml.value?(validEmail(ml.value)?'':'Podaj prawidłowy adres e-mail'):'E-mail jest wymagany';if(e!==B.err){B.err=e;drawBooking(true)}};tl.oninput=()=>B.phone=tl.value;cs.onchange=()=>{B.consent=cs.checked;upd()}}
+ if(nm){nm.oninput=()=>{B.name=nm.value;upd()};ml.oninput=()=>{B.email=ml.value;if(B.err&&validEmail(ml.value)){B.err='';const er=m.querySelector('.err');er&&er.remove()}upd()};ml.onblur=()=>{if(!B)return;const e=ml.value?(validEmail(ml.value)?'':'Podaj prawidłowy adres e-mail'):'E-mail jest wymagany';if(e!==B.err){B.err=e;const o=m.querySelector('.err');o&&o.remove();if(e){const d=document.createElement('div');d.className='err';d.textContent=e;ml.insertAdjacentElement('afterend',d)}}};tl.oninput=()=>B.phone=tl.value;cs.onchange=()=>{B.consent=cs.checked;upd()}}
 }
 document.addEventListener('click',e=>{
  if(!B)return;const t=e.target;
@@ -341,7 +342,7 @@ document.addEventListener('click',e=>{
 route();
 
 /* ===== FORMULARZ KONTAKTOWY (prototyp: nic nie wysyła) ===== */
-const CF_RULES={'cf-name':v=>v.trim().length<2?'Podaj imię i nazwisko':'','cf-mail':v=>!v.trim()?'E-mail jest wymagany':(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())?'':'Podaj prawidłowy adres e-mail'),'cf-msg':v=>v.trim().length<10?'Napisz kilka słów o swojej sprawie (min. 10 znaków)':''};
+const CF_RULES={'cf-name':v=>v.trim().length<2?'Podaj imię i nazwisko':'','cf-mail':v=>!v.trim()?'E-mail jest wymagany':(/^[^\s@<>"'`]+@[^\s@<>"'`]+\.[^\s@<>"'`]{2,}$/.test(v.trim())?'':'Podaj prawidłowy adres e-mail'),'cf-msg':v=>v.trim().length<10?'Napisz kilka słów o swojej sprawie (min. 10 znaków)':''};
 function cfCheck(el){const r=CF_RULES[el.id];if(!r)return true;const m=r(el.value),e=document.getElementById(el.id+'-e');if(e)e.textContent=m;el.setAttribute('aria-invalid',m?'true':'false');return !m}
 document.addEventListener('focusout',e=>{if(e.target.closest&&e.target.closest('#cf')&&e.target.id in CF_RULES)cfCheck(e.target)});
 document.addEventListener('input',e=>{const t=e.target;if(t.closest&&t.closest('#cf')&&t.getAttribute('aria-invalid')==='true')cfCheck(t)});

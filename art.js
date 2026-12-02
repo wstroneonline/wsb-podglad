@@ -1,7 +1,7 @@
 /* Ilustracje (SVG) — okno aplikacji w jasnej palecie z miedzią. Miejsca na zdjęcia: każdą grafikę można podmienić na <img>. */
 const INK='#141B2B',GOLD='#C8743C',COPPER_D='#8E4A1F',SAND='#F3E6DA',SAND2='#E6CFBA',CREAM='#FBF9F6',PAPER='#FFFFFF',SAGE='#5C7F4B',MUTED='#7A8294',RING='rgba(20,27,43,.10)';
 const FF='Manrope,system-ui,sans-serif';
-function svg(w,h,inner,bg){return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#141B2B" flood-opacity=".16"/></filter></defs><rect width="${w}" height="${h}" fill="${bg||SAND}"/>${inner}</svg>`}
+let _svgN=0;function svg(w,h,inner,bg){const k="sh"+(++_svgN);inner=String(inner).split("url(#sh)").join("url(#"+k+")");return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><filter id="${k}" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#141B2B" flood-opacity=".16"/></filter></defs><rect width="${w}" height="${h}" fill="${bg||SAND}"/>${inner}</svg>`}
 const T=(x,y,s,txt,o={})=>`<text x="${x}" y="${y}" font-family="${FF}" font-size="${s}" font-weight="${o.w||600}" fill="${o.f||INK}" text-anchor="${o.a||'start'}" opacity="${o.o||1}">${txt}</text>`;
 /* tło: duże, blade symbole zamiast liczb */
 const bgGlyphs=g=>`<g font-family="${FF}" font-weight="700" fill="${GOLD}" opacity=".10">${g.map(([x,y,s,t])=>`<text x="${x}" y="${y}" font-size="${s}">${t}</text>`).join('')}</g>`;
