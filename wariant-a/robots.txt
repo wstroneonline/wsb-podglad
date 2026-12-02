@@ -1,0 +1,3 @@
+# Podgląd: nie indeksować. Przy wdrożeniu na domenę klienta zamienić na Allow i dodać wiersz Sitemap.
+User-agent: *
+Disallow: /
