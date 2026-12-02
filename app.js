@@ -72,9 +72,9 @@ const uiLink=t=>`<a class="arrow-link ui-link" id="ui-link" href="#${t[2]}">${t[
 const uiRows=l=>l.map((r,i)=>`<div class="urow${i===l.length-1?' act':''}"><span class="ck">${i===l.length-1?'':ICON.check}</span>${r}</div>`).join('');
 const PSTEP_ICON=['chat','trend','doc','shield'];
 function header(){
- const links=[['Jak działamy','#proces'],['Dla kogo','#dla-kogo'],['FAQ','#faq'],['Kontakt','#kontakt']];
+ const links=[['Jak działamy','#proces'],['Dla kogo','#dla-kogo'],['Kontakt','#formularz']];
  return `<header class="header"><div class="pill">
- <a href="#start" class="logo" aria-label="W Stronę Biznesu — strona główna"><img class="logo-img" src="logo.png" width="848" height="360" alt="W Stronę Biznesu"></a>
+ <a href="#start" class="logo" aria-label="W Stronę Biznesu — strona główna"><img class="logo-hdr" src="logo-nowe.svg" width="136" height="40" alt="W Stronę Biznesu"></a>
  <nav class="nav" aria-label="Główna">
   <div class="dd"><button class="nl" aria-expanded="false" aria-haspopup="true" data-dd>Usługi ▾</button>
    <div class="dd-menu bz"><div class="core">${SERVICES.map(s=>`<a href="#${s.slug}">${s.label}<small>${s.subtitle}</small></a>`).join('')}</div></div></div>
@@ -92,8 +92,7 @@ function header(){
 function policy(){
  const L=(...i)=>`<ul>${i.map(x=>`<li>${x}</li>`).join('')}</ul>`;
  return `<main id="main"><section class="hero s-hero legal-hero"><div class="wrap">
-  <div class="crumb rise"><a href="#start">Strona główna</a> / Polityka prywatności</div>
-  <div class="rise" style="--d:60ms">${eyebrow('Dokumenty')}</div><h1 class="rise" style="--d:140ms">Polityka <em>prywatności</em></h1>
+  <h1 class="rise" style="--d:60ms">Polityka <em>prywatności</em></h1>
   <p class="lead rise" style="--d:240ms">W Stronę Biznesu sp. z o.o. · Data publikacji: 2 grudnia 2026 r.</p></div></section>
  <section class="sec"><div class="wrap"><article class="legal">
  <h2>1. Administrator danych</h2>
@@ -117,16 +116,21 @@ function policy(){
  <h3>Informacja dodatkowa dotycząca formularzy na Facebooku i Instagramie</h3>
  <p>W przypadku formularzy reklamowych (Lead Ads) dane są przekazywane również do Meta Platforms Ireland Limited zgodnie z zasadami określonymi w polityce prywatności Meta. Szczegóły dotyczące przetwarzania danych przez Meta znajdziesz w dokumentacji Meta Platforms.</p>
  <p class="legal-end">Polityka obowiązuje od dnia publikacji. W razie pytań dotyczących przetwarzania danych osobowych prosimy o kontakt na adres <a href="mailto:biuro@wstronebiznesu.com">biuro@wstronebiznesu.com</a>.</p>
- </article></div></section></main>`;
+ </article></div></section>
+ ${contactForm()}
+ </main>`;
 }
 function footer(){
  return `<footer class="footer" id="kontakt"><div class="wrap"><div class="bz"><div class="core foot-core"><div class="foot-grid">
- <div class="brand"><div class="logo" style="margin:0"><img class="logo-img logo-foot" src="logo.png" width="848" height="360" alt="W Stronę Biznesu"></div><p>Kancelaria i doradztwo dla firm, które myślą długoterminowo.</p></div>
+ <div class="brand"><div class="logo" style="margin:0"><img class="logo-ftr" src="logo-ciemne.svg" width="208" height="61" alt="W Stronę Biznesu"></div><p>Kancelaria i doradztwo dla firm, które myślą długoterminowo.</p><ul class="soc" aria-label="Media społecznościowe"><li><a href="#" aria-label="LinkedIn (profil wkrótce)" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.06c.53-1 1.82-2 3.75-2 4 0 4.74 2.6 4.74 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.700V21h-4V9.5Z"/></svg></a></li><li><a href="#" aria-label="Facebook (profil wkrótce)" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.600-1.500h1.700V3.400c-.3 0-1.300-.1-2.400-.1-2.400 0-4 1.400-4 4.100v2.400H7.700V13h2.700v8h3.100Z"/></svg></a></li><li><a href="#" aria-label="X (profil wkrótce)" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.800 3h3.100l-6.800 7.700L22 21h-6.200l-4.900-6.400L5.300 21H2.200l7.200-8.300L1.900 3h6.400l4.400 5.800L17.800 3Zm-1.100 16.200h1.700L7.300 4.700H5.500l11.200 14.500Z"/></svg></a></li></ul></div>
  <div><h4>Usługi</h4><ul>${SERVICES.map(s=>`<li><a href="#${s.slug}">${s.label}</a></li>`).join('')}</ul></div>
  <div><h4>Nawigacja</h4><ul><li><a href="#uslugi">Usługi</a></li><li><a href="#proces">Jak działamy</a></li><li><a href="#dla-kogo">Dla kogo</a></li><li><a href="#faq">FAQ</a></li><li><a href="#" data-book>Umów konsultację</a></li></ul></div>
- <div><h4>Kontakt</h4><ul><li>ul. Juliana Smulikowskiego 4A/21<br>00-389 Warszawa</li><li><a href="tel:+48455525411">+48 455 525 411</a></li><li><a href="mailto:biuro@wstronebiznesu.com">biuro@wstronebiznesu.com</a></li><li class="ph">pon.–pt. [GODZINY]</li></ul></div>
- </div><div class="foot-bot"><span>© 2026 W Stronę Biznesu. Wszelkie prawa zastrzeżone. Zdjęcia osób na stronie są poglądowe, wygenerowane przez AI.</span><span><a href="#polityka-prywatnosci">Polityka prywatności</a> · Regulamin · NIP 5253115902 · KRS 0001280472</span></div></div></div></div>
- <div class="wordmark" aria-hidden="true">W Stronę Biznesu</div></footer>`;
+ <div class="contact-card"><h4>Kontakt</h4><ul>
+<li class="c-row"><span class="c-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 0 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>ul. Juliana Smulikowskiego 4A/21<br>00-389 Warszawa</span></li>
+<li class="c-row"><span class="c-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><a class="c-big" href="tel:+48455525411">+48 455 525 411</a></li>
+<li class="c-row"><span class="c-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><a class="c-big" href="mailto:biuro@wstronebiznesu.com">biuro@wstronebiznesu.com</a></li>
+<li class="c-row"><span class="c-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="ph">pon.–pt. [GODZINY]</span></li></ul></div>
+ </div><div class="foot-bot"><span>© 2026 W Stronę Biznesu. Wszelkie prawa zastrzeżone. Zdjęcia osób na stronie są poglądowe, wygenerowane przez AI.</span><span><a href="#polityka-prywatnosci">Polityka prywatności</a> · Regulamin · NIP 5253115902 · KRS 0001280472</span></div></div></div></div></footer>`;
 }
 
 function ctaBand(title,em,topic){
@@ -172,7 +176,33 @@ function home(){
   ${faqBlock(FAQ,'Najczęstsze pytania, <em>jasne odpowiedzi.</em>')}
  </div></section>
  ${ctaBand('Zbudujmy fundamenty','Twojej firmy.')}
+ ${contactForm()}
  </main>`;
+}
+function contactForm(){
+ const topics=['Zakładanie spółki z o.o.','Przekształcenie JDG w spółkę','Księgowość','Fundacja rodzinna','Restrukturyzacja','Inna sprawa'];
+ const ic=d=>`<span class="c-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg></span>`;
+ return `<section class="sec" id="formularz"><div class="wrap"><div class="cf-grid">
+  <div class="cf-intro">${eyebrow('Kontakt')}<h2>Napisz, <em>odpowiemy.</em></h2>
+   <p class="lead">Opisz krótko, w czym możemy pomóc.<br class="br-d"> Wrócimy do Ciebie w godzinach pracy.</p>
+   <ul class="cf-list">
+    <li>${ic('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>')}<a href="tel:+48455525411">+48 455 525 411</a></li>
+    <li>${ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>')}<a href="mailto:biuro@wstronebiznesu.com">biuro@wstronebiznesu.com</a></li>
+    <li>${ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}<span class="ph">pon.–pt. [GODZINY]</span></li>
+   </ul></div>
+  <form class="bz cf" id="cf" novalidate><div class="core">
+   <div class="cf-two">
+    <div class="field"><label class="mlabel" for="cf-name">Imię i nazwisko</label><input id="cf-name" name="name" type="text" autocomplete="name" required aria-describedby="cf-name-e"><div class="err" id="cf-name-e" role="alert"></div></div>
+    <div class="field"><label class="mlabel" for="cf-mail">E-mail</label><input id="cf-mail" name="email" type="email" autocomplete="email" required aria-describedby="cf-mail-e"><div class="err" id="cf-mail-e" role="alert"></div></div>
+   </div>
+   <div class="cf-two">
+    <div class="field"><label class="mlabel" for="cf-tel">Telefon <span class="opt-l">(opcjonalnie)</span></label><input id="cf-tel" name="tel" type="tel" autocomplete="tel"></div>
+    <div class="field"><label class="mlabel" for="cf-topic">Czego dotyczy sprawa?</label><select id="cf-topic" name="topic">${topics.map(t=>`<option>${t}</option>`).join('')}</select></div>
+   </div>
+   <div class="field"><label class="mlabel" for="cf-msg">Wiadomość</label><textarea id="cf-msg" name="msg" rows="3" maxlength="1000" required aria-describedby="cf-msg-h cf-msg-e"></textarea><div class="hint" id="cf-msg-h">Nie podawaj w wiadomości szczegółów sprawy ani danych wrażliwych. Omówimy je w rozmowie.</div><div class="err" id="cf-msg-e" role="alert"></div></div>
+   <button class="btn btn-gold cf-send" type="submit">Wyślij wiadomość<span class="cf-arrow">${ICON.arrow}</span></button>
+   <p class="cf-info">Dane z formularza wykorzystamy wyłącznie, aby odpowiedzieć na Twoje zapytanie. Administratorem jest W Stronę Biznesu sp. z o.o. Szczegóły w <a href="#polityka-prywatnosci">Polityce prywatności</a>.</p>
+  </div></form></div></div></section>`;
 }
 function detail(s){
  const t=s.detail;
@@ -181,7 +211,7 @@ function detail(s){
  if(t==='tabs')return `<div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" data-tab="jdg">Dla JDG</button><button class="tab" role="tab" aria-selected="false" data-tab="sp">Dla spółek</button></div><div class="tab-items" id="tab-items">${tabItems('jdg')}</div>`;
  if(t==='pillars'){const P=[['I','Sukcesja bez rozdrabniania','Majątek w fundacji pozostaje w całości — nie dzieli się między spadkobierców. Fundacja zarządza aktywami zgodnie z Twoją wolą.'],['II','Statut na pokolenia','W statucie określasz, kto jest beneficjentem, na jakich warunkach korzysta z majątku i kto zarządza fundacją. To Ty ustalasz zasady.'],['III','Ochrona i korzyści podatkowe','Majątek chroniony przed wierzycielami, a dochody fundacji korzystają z preferencyjnego CIT. Wypłaty dla najbliższej rodziny mogą być zwolnione.']];
   return `<div class="pillars"><div class="thumb">${ART.foundation()}</div><div>${P.map(p=>`<div class="pillar"><span class="n">${p[0]}</span><div><h3>${p[1]}</h3><p>${p[2]}</p></div></div>`).join('')}</div></div>`;}
- if(t==='accordion')return accHtml(PROCEDURES.map(p=>[p[1],p[2],0,p[0]]),true).replace('class="faq"','class="faq" style="max-width:none"');
+ if(t==='accordion')return `<div class="acc-split"><div class="acc-ph"><img src="${PHOTOS[4].src}" width="1200" height="1600" alt="${PHOTOS[4].alt} (zdjęcie poglądowe wygenerowane przez AI)" loading="lazy"><span class="ai-badge">AI</span></div><div class="acc-main">${accHtml(PROCEDURES.map(p=>[p[1],p[2],0,p[0]]),true).replace('class="faq"','class="faq" style="max-width:none"')}</div></div>`;
  return '';
 }
 const tabItems=k=>ACCOUNTING[k].map(i=>`<div><b>${i[0]}</b><span>${i[1]}</span></div>`).join('');
@@ -189,8 +219,7 @@ function service(s){
  const others=SERVICES.filter(x=>x.slug!==s.slug);
  return `<main id="main">
  <section class="hero s-hero"><div class="wrap">
-  <div class="crumb rise"><a href="#start">Strona główna</a> / <a href="#uslugi">Usługi</a> / ${s.label}</div>
-  <div class="rise" style="--d:60ms">${eyebrow(s.label)}</div><h1 class="rise" style="--d:140ms">${s.h1} <em>${s.h1i}</em></h1><p class="lead rise" style="--d:240ms">${s.lead}</p>
+  <h1 class="rise" style="--d:140ms">${s.h1} <em>${s.h1i}</em></h1><p class="lead rise" style="--d:240ms">${s.lead}</p>
   <div class="hero-cta rise" style="--d:340ms">${btn(s.cta,'btn-gold','data-book="'+s.label+'"')}${alink('Jak działamy','#proces')}</div>
   <div class="stage rise" style="--d:460ms"><div class="bz"><div class="core"><div class="thumb">${ART[ART.byService[s.slug]]()}</div></div></div>
    </div>
@@ -200,8 +229,9 @@ function service(s){
  <section class="sec" style="padding-top:40px"><div class="wrap"><div class="detail">${secHead('Zakres',s.detailTitle)}<div class="bz"><div class="core">${detail(s)}</div></div></div></div></section>
  <section class="sec"><div class="wrap">${faqBlock(s.faq,'Najczęstsze pytania')}</div></section>
  ${ctaBand(s.cta+'.','',s.label)}
- <section class="sec" style="padding-top:20px"><div class="wrap">${secHeadL('Inne usługi','Pozostałe <em>usługi</em>')}
+ <section class="sec" style="padding-top:20px"><div class="wrap"><div class="sec-headL"><div><h2>Pozostałe <em>usługi</em></h2></div></div>
   <div class="other">${others.map(o=>`<a class="bz" href="#${o.slug}"><div class="core"><b>${o.label}</b><span class="s">${o.subtitle}</span><span class="arrow-link">Poznaj szczegóły<span class="bi">${ICON.arrow}</span></span></div></a>`).join('')}</div></div></section>
+ ${contactForm()}
  </main>`;
 }
 let _car=[];
@@ -225,7 +255,13 @@ function initReveal(){
 
 /* ===== ROUTER ===== */
 const app=document.getElementById('app');let view=null;
-function render(v){view=v;const s=bySlug(v);app.innerHTML=header()+(v==='polityka'?policy():s?service(s):home())+footer();document.title=(v==='polityka'?'Polityka prywatności — ':s?s.label+' — ':'')+'W Stronę Biznesu — Kancelaria i doradztwo dla firm';document.body.style.overflow='';initReveal();initCarousels();}
+function render(v){view=v;const s=bySlug(v);app.innerHTML=header()+(v==='polityka'?policy():s?service(s):home())+footer();document.title=(v==='polityka'?'Polityka prywatności — ':s?s.label+' — ':'')+'W Stronę Biznesu — Kancelaria i doradztwo dla firm';document.body.style.overflow='';initReveal();initCarousels();setLD(v);}
+
+/* ===== DANE STRUKTURALNE (JSON-LD) ===== */
+function setLD(v){const old=document.getElementById('ld');if(old)old.remove();
+ const g=[{'@context':'https://schema.org','@type':'LegalService','name':'W Stronę Biznesu sp. z o.o.','description':'Spółki, przekształcenia, księgowość, fundacje rodzinne i restrukturyzacja — prowadzone przez jeden zespół.','telephone':'+48455525411','email':'biuro@wstronebiznesu.com','taxID':'5253115902','address':{'@type':'PostalAddress','streetAddress':'ul. Juliana Smulikowskiego 4A/21','postalCode':'00-389','addressLocality':'Warszawa','addressCountry':'PL'}}];
+ if(v==='home')g.push({'@context':'https://schema.org','@type':'FAQPage','mainEntity':FAQ.map(q=>({'@type':'Question','name':q[0],'acceptedAnswer':{'@type':'Answer','text':q[1]}}))});
+ const el=document.createElement('script');el.type='application/ld+json';el.id='ld';el.textContent=JSON.stringify(g);document.head.appendChild(el)}
 function route(){
  const id=decodeURIComponent(location.hash.replace('#',''));
  if(id==='polityka-prywatnosci'){if(view!=='polityka')render('polityka');window.scrollTo(0,0);return}
@@ -284,7 +320,7 @@ function drawBooking(keep){
   <label class="consent"><input type="checkbox" id="f-consent" ${B.consent?'checked':''}><span>Wyrażam zgodę na przetwarzanie moich danych w celu obsługi rezerwacji konsultacji. (wymagane)</span></label>`;
   body=`<h2 id="m-title">Umów bezpłatną rozmowę</h2><p class="sub">15 minut online · bez zobowiązań</p><div class="prog">${[0,1,2].map(i=>`<i class="${i<=B.step?'on':''}"></i>`).join('')}</div>${s}
   <div class="m-nav">${B.step>0?`<button class="arrow-link" style="color:var(--muted)" data-back>← Wstecz</button>`:'<span></span>'}<button class="btn btn-gold btn-sm" data-next ${canNext()?'':'disabled'}>${B.step===2?'Potwierdź rezerwację':'Dalej'}<span class="bi">${ICON.arrow}</span></button></div>`}
- root.innerHTML=`<div class="overlay" data-overlay><div class="modal bz" role="dialog" aria-modal="true" aria-labelledby="m-title" tabindex="-1"><button class="x" aria-label="Zamknij" data-close>${ICON.close}</button><div class="core">${body}</div></div></div>`;
+ const first=!root.firstElementChild;root.innerHTML=`<div class="overlay${first?' enter':''}" data-overlay><div class="modal bz" role="dialog" aria-modal="true" aria-labelledby="m-title" tabindex="-1"><button class="x" aria-label="Zamknij" data-close>${ICON.close}</button><div class="core">${body}</div></div></div>`;
  const m=root.querySelector('.modal');if(!keep)m.focus();
  const nm=document.getElementById('f-name'),ml=document.getElementById('f-mail'),tl=document.getElementById('f-tel'),cs=document.getElementById('f-consent');
  const upd=()=>{const b=m.querySelector('[data-next]');if(b)b.disabled=!canNext()};
@@ -301,3 +337,14 @@ document.addEventListener('click',e=>{
 });
 
 route();
+
+/* ===== FORMULARZ KONTAKTOWY (prototyp: nic nie wysyła) ===== */
+const CF_RULES={'cf-name':v=>v.trim().length<2?'Podaj imię i nazwisko':'','cf-mail':v=>!v.trim()?'E-mail jest wymagany':(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())?'':'Podaj prawidłowy adres e-mail'),'cf-msg':v=>v.trim().length<10?'Napisz kilka słów o swojej sprawie (min. 10 znaków)':''};
+function cfCheck(el){const r=CF_RULES[el.id];if(!r)return true;const m=r(el.value),e=document.getElementById(el.id+'-e');if(e)e.textContent=m;el.setAttribute('aria-invalid',m?'true':'false');return !m}
+document.addEventListener('focusout',e=>{if(e.target.closest&&e.target.closest('#cf')&&e.target.id in CF_RULES)cfCheck(e.target)});
+document.addEventListener('input',e=>{const t=e.target;if(t.closest&&t.closest('#cf')&&t.getAttribute('aria-invalid')==='true')cfCheck(t)});
+document.addEventListener('submit',e=>{const f=e.target;if(f.id!=='cf')return;e.preventDefault();
+ const bad=Object.keys(CF_RULES).map(id=>f.querySelector('#'+id)).filter(el=>!cfCheck(el));
+ if(bad.length){bad[0].focus();return}
+ f.querySelector('.core').innerHTML=`<div class="ok" role="status" tabindex="-1"><div class="tick">${ICON.check}</div><h3>Dziękujemy za wiadomość.</h3><p class="sub">Skontaktujemy się z Tobą w godzinach pracy.</p><p class="proto">To prototyp: wiadomość nie została wysłana.</p></div>`;
+ f.querySelector('.ok').focus()});

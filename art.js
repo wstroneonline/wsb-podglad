@@ -71,7 +71,7 @@ ART.byService={ 'zakladanie-spolek':'registration','przeksztalcenia-jdg':'conver
 
 const _i=(d,extra='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}${extra}</svg>`;
 const ICON={
- arrow:_i('<path d="M7 17L17 7M8 7h9v9"/>'),
+ arrow:_i('<path d="M4 12h16M14 6l6 6-6 6"/>'),
  arrowR:_i('<path d="M4 12h16M14 6l6 6-6 6"/>'),
  check:_i('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
  clock:_i('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
