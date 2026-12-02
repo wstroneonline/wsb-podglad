@@ -122,7 +122,7 @@ function policy(){
 }
 function footer(){
  return `<footer class="footer" id="kontakt"><div class="wrap"><div class="bz"><div class="core foot-core"><div class="foot-grid">
- <div class="brand"><div class="logo" style="margin:0"><img class="logo-ftr" src="logo-ciemne.svg" width="208" height="61" alt="W Stronę Biznesu"></div><p>Kancelaria i doradztwo dla firm, które myślą długoterminowo.</p><ul class="soc" aria-label="Media społecznościowe"><li><a href="#" aria-label="LinkedIn (profil wkrótce)" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.06c.53-1 1.82-2 3.75-2 4 0 4.74 2.6 4.74 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.700V21h-4V9.5Z"/></svg></a></li><li><a href="#" aria-label="Facebook (profil wkrótce)" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.600-1.500h1.700V3.400c-.3 0-1.300-.1-2.400-.1-2.400 0-4 1.400-4 4.100v2.400H7.700V13h2.700v8h3.100Z"/></svg></a></li><li><a href="#" aria-label="X (profil wkrótce)" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.800 3h3.100l-6.800 7.700L22 21h-6.200l-4.900-6.400L5.300 21H2.200l7.200-8.300L1.900 3h6.400l4.400 5.800L17.800 3Zm-1.100 16.200h1.700L7.300 4.700H5.500l11.200 14.500Z"/></svg></a></li></ul></div>
+ <div class="brand"><div class="logo" style="margin:0"><img class="logo-ftr" src="logo-ciemne.svg" width="208" height="61" alt="W Stronę Biznesu"></div><p>Kancelaria i doradztwo dla firm, które myślą długoterminowo.</p><ul class="soc" aria-label="Media społecznościowe"><li><a aria-label="LinkedIn (profil wkrótce)" aria-disabled="true" role="link" data-soc><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.06c.53-1 1.82-2 3.75-2 4 0 4.74 2.6 4.74 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.700V21h-4V9.5Z"/></svg></a></li><li><a aria-label="Facebook (profil wkrótce)" aria-disabled="true" role="link" data-soc><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.600-1.500h1.700V3.400c-.3 0-1.300-.1-2.400-.1-2.400 0-4 1.400-4 4.100v2.400H7.700V13h2.700v8h3.100Z"/></svg></a></li><li><a aria-label="X (profil wkrótce)" aria-disabled="true" role="link" data-soc><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.800 3h3.100l-6.800 7.700L22 21h-6.200l-4.900-6.400L5.300 21H2.200l7.200-8.300L1.900 3h6.400l4.400 5.800L17.800 3Zm-1.100 16.200h1.700L7.300 4.700H5.500l11.200 14.500Z"/></svg></a></li></ul></div>
  <div><h4>Usługi</h4><ul>${SERVICES.map(s=>`<li><a href="#${s.slug}">${s.label}</a></li>`).join('')}</ul></div>
  <div><h4>Nawigacja</h4><ul><li><a href="#uslugi">Usługi</a></li><li><a href="#proces">Jak działamy</a></li><li><a href="#dla-kogo">Dla kogo</a></li><li><a href="#faq">FAQ</a></li><li><a href="#" data-book>Umów konsultację</a></li></ul></div>
  <div class="contact-card"><h4>Kontakt</h4><ul>
@@ -262,19 +262,21 @@ function setLD(v){const old=document.getElementById('ld');if(old)old.remove();
  const g=[{'@context':'https://schema.org','@type':'LegalService','name':'W Stronę Biznesu sp. z o.o.','description':'Spółki, przekształcenia, księgowość, fundacje rodzinne i restrukturyzacja — prowadzone przez jeden zespół.','telephone':'+48455525411','email':'biuro@wstronebiznesu.com','taxID':'5253115902','address':{'@type':'PostalAddress','streetAddress':'ul. Juliana Smulikowskiego 4A/21','postalCode':'00-389','addressLocality':'Warszawa','addressCountry':'PL'}}];
  if(v==='home')g.push({'@context':'https://schema.org','@type':'FAQPage','mainEntity':FAQ.map(q=>({'@type':'Question','name':q[0],'acceptedAnswer':{'@type':'Answer','text':q[1]}}))});
  const el=document.createElement('script');el.type='application/ld+json';el.id='ld';el.textContent=JSON.stringify(g);document.head.appendChild(el)}
+function cleanHash(){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 function route(){
  const id=decodeURIComponent(location.hash.replace('#',''));
  if(id==='polityka-prywatnosci'){if(view!=='polityka')render('polityka');window.scrollTo(0,0);return}
  if(id&&bySlug(id)){if(view!==id)render(id);window.scrollTo(0,0);return}
- if(id&&view&&document.getElementById(id)){document.getElementById(id).scrollIntoView({behavior:'smooth'});return}
+ if(id&&view&&document.getElementById(id)){document.getElementById(id).scrollIntoView({behavior:'smooth'});cleanHash();return}
  if(view!=='home')render('home');
  const el=id&&document.getElementById(id);
- if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),30);else window.scrollTo(0,0);
+ if(el)setTimeout(()=>{el.scrollIntoView({behavior:'smooth'});cleanHash()},30);else window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
 
 /* ===== ZDARZENIA ===== */
 document.addEventListener('click',e=>{
+ if(e.target.closest('[data-soc]')){e.preventDefault();return}
  const bk=e.target.closest('[data-book]');
  if(bk){e.preventDefault();openBooking(bk.getAttribute('data-book')||'');return}
  const dd=e.target.closest('[data-dd]');
